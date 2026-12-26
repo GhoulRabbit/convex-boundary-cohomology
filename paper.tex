@@ -1,0 +1,754 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathbb B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+
+\newcommand{\Hd}{\mathcal H}
+\newcommand{\Rp}{\mathcal R_p}
+\newcommand{\dext}{\mathrm d}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\Rad}{\operatorname{Rad}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\aco}{\mathcal A}
+\hypersetup{pdftitle={Boundary convexity and cohomology under a negative Ricci lower bound},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Boundary convexity and cohomology\\ under a negative Ricci lower bound\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We answer a question of Xiaodong Wang by proving that a compact Riemannian $n$-manifold with $\Ric\ge -(n-1)g$ and boundary principal curvatures at least one has vanishing first real cohomology. The constant one is sharp. The fundamental group has Kazhdan's property~\textup{(T)}, and every finite-dimensional linear representation over any field has finite image. In dimension three the manifold is diffeomorphic to a closed ball. We obtain a spectral gap in degree $p$ for every flat Hilbert bundle under the additional Weitzenb\"ock bound $\Rp\ge -p(n-p)$ and a lower bound on the mean of the smallest $p$ principal curvatures. For inradius at most $R$, the optimal relaxation of the threshold one has order $e^{-(n+1-2p)R}$ if $n>2p+1$, $R^{-1}e^{-2R}$ if $n=2p+1$, and $e^{-2R}$ if $n<2p+1$. The proof separates normal and tangential components in a weighted identity for forms. Doubly warped metrics on $\T^p\times D^{n-p}$ give the three matching orders.
+
+\section{Boundary thresholds and the inradius}
+
+Let $M^n$, $n\ge2$, be smooth, compact and connected with smooth nonempty boundary. We use the outward normal $\nu$ and $\II(X,Y)=\langle\nabla_X\nu,Y\rangle$. Write $m=n-1$. Wang \cite[Section 3, p.~9 of the preprint]{W} proved that for $n\ge3$ the conditions
+\[
+ \Ric\ge-mg,\qquad \II>\frac{m}{\sqrt{2(m-1)}}g_{\partial M}
+\]
+imply $H^1(M;\R)=0$. He asked about sharpness and proposed that $\II>g_{\partial M}$ should suffice.
+
+\begin{theorem}\label{one}
+If $\Ric\ge-mg$ and $\II\ge g_{\partial M}$, then $H^1(M;\R)=0$ and $\pi_1(M)$ has property~\textup{(T)}. Every finite-dimensional linear representation of $\pi_1(M)$ over any field has finite image. If $n=3$, then $M$ is diffeomorphic to the closed three-ball. For every $\kappa<1$ there are examples in each dimension with $\Ric\ge-mg$, $\II>\kappa g_{\partial M}$ and $H^1(M;\R)\ne0$.
+\end{theorem}
+
+To see why one is necessary, take a tube of large radius in a hyperbolic manifold. For $n\ge3$ use the radius-$L$ tube about a closed geodesic with trivial rotational holonomy in a hyperbolic cyclic quotient. In coordinates the metric is
+\[
+ \dext r^2+\cosh^2r\,\dext x^2+\sinh^2r\,g_{\mathbb S^{n-2}},
+ \qquad 0\le r\le L,
+\]
+where $x$ is periodic. The principal curvatures are $\tanh L$ and $\coth L$, and the tube retracts onto its core circle. In dimension two use the cylinder with $-L\le r\le L$ and omit the spherical term.
+
+The rate at which the boundary curvature can approach one is more delicate. The tube gives a deficit of order $e^{-2L}$. Already in dimension three the smallest possible deficit is of smaller order by a factor $L$. For $n\ge4$ even the exponent changes.
+
+\subsection{The optimal orders in all degrees}
+
+For $1\le p<n$ write $\ell=n-p$ and let $k_1\le\cdots\le k_m$ be the principal curvatures. Define
+\[
+ \sigma_p(M)=\min_{\partial M}\frac{k_1+\cdots+k_p}{p},
+ \qquad \rho=d(\,\cdot\,,\partial M),\qquad \Rad M=\max_M\rho .
+\]
+The curvature endomorphism $\Rp$ is defined by the Weitzenb\"ock formula
+\[
+ \dext\delta+\delta\dext=\nabla^*\nabla+\Rp
+\]
+on $p$-forms, where $\delta$ is the formal adjoint of $\dext$. In particular $\mathcal R_1$ is the Ricci endomorphism. We consider the bounds
+\begin{equation}\label{geometry}
+ \Ric\ge-mg,\qquad \Rp\ge-p\ell\,\id.
+\end{equation}
+Both have equality in constant sectional curvature $-1$. Set
+\[
+ \mu=n+1-2p,\qquad
+ \Phi_{n,p}(R)=
+ \begin{cases}
+ e^{-\mu R}, & \mu>2,\\
+ (1+R)^{-1} e^{-2R}, & \mu=2,\\
+ e^{-2R}, & \mu<2 .
+ \end{cases}
+\]
+
+\begin{theorem}\label{gap}
+For each $n,p$ there is $c_{n,p}>0$ with the following property. Suppose \eqref{geometry} holds, $\Rad M\le R$ and
+\begin{equation}\label{hyp}
+ \sigma_p(M)\ge1-c_{n,p}\Phi_{n,p}(R).
+\end{equation}
+Then for some $\lambda=\lambda(n,p,R)>0$ we have
+\begin{equation}\label{spectral}
+ \int_M\bigl(|\dext\alpha|^2+|\delta\alpha|^2\bigr)
+ \ge \lambda\int_M|\alpha|^2
+\end{equation}
+for every smooth $p$-form $\alpha$ with $\iota_\nu\alpha=0$, including forms with coefficients in any flat real or complex Hilbert bundle with isometric holonomy. In particular $H^p(M;\R)=0$. In degree one, \eqref{hyp} also implies property~\textup{(T)} for $\pi_1(M)$.
+\end{theorem}
+
+Here and below the exterior derivative and codifferential on bundle-valued forms use the flat connection. The normal contraction condition in \eqref{spectral} is the form-domain boundary condition for the absolute Hodge Laplacian. For fixed $n,p,R$ the estimate is uniform over the metrics and the bundles.
+
+\begin{theorem}\label{sharp}
+Let $s_{n,p}(R)$ be the supremum of $\sigma_p(M)$ over manifolds satisfying \eqref{geometry}, $\Rad M\le R$ and $H^p(M;\R)\ne0$. Then
+\begin{equation}\label{orders}
+ 1-s_{n,p}(R)\asymp_{n,p}\Phi_{n,p}(R)\qquad(R\to\infty).
+\end{equation}
+In degree $n-1$ we have $s_{n,n-1}(R)=\tanh R$ for every $R>0$. The examples for the upper bound on $1-s_{n,p}(R)$ have topology $\T^p\times D^{n-p}$, with $D^\ell$ the closed $\ell$-disk.
+\end{theorem}
+
+Thus \eqref{orders} specifies the sharp orders, leaving the exact finite-radius constants open in degrees $p<n-1$. The examples also show that replacing real cohomology by the uniform estimate \eqref{spectral} gives the same orders.
+
+\subsection{The role of the normal component}
+
+For a harmonic one-form $\alpha$ with $\iota_\nu\alpha=0$, a direct application of the scalar refined Kato inequality loses the distinction between two derivatives. Let $t=\rho$ before the cut point of an inward normal and write $\alpha=\omega+z\,\dext t$ with $\omega$ tangential. Primes denote differentiation in a parallel frame along the normal. Closedness makes the mixed derivatives equal, whereas coclosedness fixes the tangential trace. Consequently
+\[
+ |\nabla\alpha|^2\ge 2|\omega'|^2+(1+1/m)|z'|^2.
+\]
+At the threshold $\II\ge g_{\partial M}$, integration with weight $e^{-2t}$ will give the tangential square $2|\omega'-\omega|^2$. The expression in the normal component is
+\[
+ (1+1/m)|z'|^2-4zz'+2z^2.
+\]
+This can be negative at a point. But $z(0)=0$, and the weighted normal volume density decreases at logarithmic rate at least $m+2$. These facts give precisely the additional control needed in the normal direction.
+
+The boundary integration for forms is related to the Reilly formula of Raulot and Savo \cite{RS}. De Lima \cite{L} studied the combined effect of the Weitzenb\"ock and boundary operators by stochastic methods. Here we use a varying weight coupled to a scalar comparison for the mean curvature of the parallel hypersurfaces. It gives a pair of ordinary differential equations. The rate in \eqref{orders} comes from the two growth rates $2$ and $\mu$ of their linearization. We realize the same rates geometrically by imposing equality in two different curvature bounds along a doubly warped metric.
+
+\section{A weighted estimate along the boundary normals}
+
+We first give a sufficient condition in terms of two scalar functions. It keeps track of the weights needed when the boundary lower bound is less than one.
+
+\begin{proposition}\label{comparison}
+Suppose \eqref{geometry} holds and $\Rad M\le R$. On $[0,R]$ let $c,a$ be continuously differentiable with
+\begin{equation}\label{model}
+ c'=c^2-1,\qquad
+ a'=mca-(p-1)a^2-\ell,\qquad
+ 0\le a\le c\le1,\qquad a'\le0 .
+\end{equation}
+Assume $\sum_{i=1}^m k_i\ge m c(0)$ on the boundary and set $\gamma=p(\sigma_p(M)-a(0))$. If $\gamma>0$, then \eqref{spectral} holds with
+\begin{equation}\label{constant}
+ \lambda=e^{-\max\{2,2p-n+1\}R}\min\left\{\frac{1}{R^2},\frac{\gamma}{2R}\right\}.
+\end{equation}
+\end{proposition}
+
+\subsection{The normal density and the weighted identity}
+
+For $y\in\partial M$ follow the inward unit normal $\xi$ up to its cut time $L(y)\le R$. Use $t$ for arclength, so $\xi=\nabla\rho$ on the regular set. Let $J(y,t)$ denote the volume density relative to $\dd t\dd A(y)$, normalized by $J(y,0)=1$. All ray integrals below run from $0$ to $L(y)$.
+
+The cut locus is negligible for volume integration. Indeed, points with more than one minimizing inward normal are points of nondifferentiability of $\rho$, and focal values have measure zero by Sard's theorem. A unique nonfocal minimizing normal persists locally by the inverse function theorem and compactness of the boundary. Thus integration along the regular normals suffices. The density has a nonnegative limit at the last point of each ray.
+
+The endomorphism $-\nabla^2\rho$ tangent to a level hypersurface has trace $h=-J'/J$ and initial trace $\sum_i k_i$. Its Riccati equation and \eqref{geometry} give
+\[
+ h'\ge h^2/m-m,\qquad h\ge mc
+\]
+by comparison. Put $A(t)=\int_0^t a(s)\dd s$ and $f=e^{-2A(\rho)}$. Then $f|_{\partial M}=1$ and $\nabla f=-2af\xi$ almost everywhere. For $u=|\alpha|^2$, integration of $-(pa fJu)'$ along the rays gives
+\begin{equation}\label{density}
+ pa(0)\int_{\partial M}u
+ \ge\int_M f\left\{p[(mc+2a)a-a']u-2pa\langle\nabla_\xi\alpha,\alpha\rangle\right\}.
+\end{equation}
+In fact the discarded endpoint contribution is $pa(L)f(L)J(L)u(L)\ge0$ on each ray. Pairings in the complex case denote real parts.
+
+For a smooth form with $\iota_\nu\alpha=0$, integrating the Weitzenb\"ock formula against $f\alpha$ yields
+\begin{equation}\label{weighted}
+\begin{aligned}
+ \int_M f(|\dext\alpha|^2+|\delta\alpha|^2)
+ ={}&\int_M f\bigl(|\nabla\alpha|^2+\langle\Rp\alpha,\alpha\rangle\bigr)
+       +\int_{\partial M}\langle S^{[p]}\alpha,\alpha\rangle\\
+ &+\int_M\bigl(\langle\nabla_{\nabla f}\alpha,\alpha\rangle
+       -\langle\dext\alpha,\dext f\wedge\alpha\rangle
+       +\langle\delta\alpha,\iota_{\nabla f}\alpha\rangle\bigr).
+\end{aligned}
+\end{equation}
+Here $S^{[p]}$ inserts $S=\nabla\nu$ in each of the $p$ slots and sums. To check the sign, the boundary difference is the pairing of $\iota_\nu\dext\alpha-\nabla_\nu\alpha$ with $\alpha$. Differentiating $\iota_\nu\alpha=0$ tangentially gives precisely $S^{[p]}\alpha$ for the tangential part of this difference. The other terms follow from the product rules for $\dext,\delta,\nabla$. The Lipschitz weight is admissible by approximation in $H^1$ and the trace theorem. In a principal frame $S^{[p]}$ is diagonal with eigenvalues the $p$-fold sums of distinct principal entries, so the boundary term is at least $p\sigma_p(M)\int_{\partial M}u$.
+
+\subsection{Tangential and normal derivatives}
+
+In a parallel frame along a regular normal write
+\[
+ \alpha=\omega+\dext t\wedge\eta,\qquad
+ D=\iota_\xi\dext\alpha,\qquad E=(\delta\alpha)_{\rm tan},
+\]
+where $\omega,\eta$ are tangential and $\eta(0)=0$. We claim that
+\begin{equation}\label{direction}
+ |\nabla\alpha|^2\ge
+ |\omega'|^2+|\eta'|^2+
+ \frac1p|\omega'-D|^2+\frac1\ell|\eta'+E|^2.
+\end{equation}
+Choose an orthonormal tangential frame $e_i$, $1\le i\le m$, with dual frame $e^i$. Decompose $\nabla_{e_i}\alpha=B_i+\dext t\wedge C_i$ into tangential components. The exterior derivative and trace give
+\[
+ \omega'-D=\sum_i e^i\wedge C_i,\qquad
+ \eta'+E=-\sum_i \iota_{e_i}B_i .
+\]
+The first sum, paired with a tangential $p$-form $v$, is controlled by
+$\sum_i|\iota_{e_i}v|^2=p|v|^2$. For the second use
+$\sum_i|e^i\wedge w|^2=\ell|w|^2$ on tangential $(p-1)$-forms. Cauchy--Schwarz proves \eqref{direction}.
+
+Substitute \eqref{density} and \eqref{direction} into \eqref{weighted}. The scalar coefficient from the two curvature bounds equals
+\[
+ p[(mc+2a)a-a']-p\ell=p(p+1)a^2.
+\]
+The linear terms inside the weighted integral are
+\[
+ -2(p+1)a(\langle\omega',\omega\rangle+\langle\eta',\eta\rangle)
+   +2a\langle D,\omega\rangle-2a\langle E,\eta\rangle .
+\]
+Completing squares gives
+\begin{equation}\label{squares}
+\begin{aligned}
+ \int_M f(|\dext\alpha|^2+|\delta\alpha|^2)
+ \ge{}&\gamma\int_{\partial M}|\alpha|^2\\
+ &+\int_M f\left(|\omega'-pa\omega|^2
+        +\frac1p|\omega'-pa\omega-D|^2\right)\\
+ &+\int_M f\left(|\eta'-pa\eta|^2+(p-\ell)a^2|\eta|^2
+        +\frac1\ell|\eta'-\ell a\eta+E|^2\right).
+\end{aligned}
+\end{equation}
+
+\subsection{Coercivity in the normal direction}
+
+If $p\ge\ell$, the normal contribution in \eqref{squares} bounds $\int_M f|\eta'-pa\eta|^2$. For $p<\ell$ put $b=(n+1)/2$ and $W=fJ$. Then $2b=m+2$, and
+\[
+ -W'/W=h+2a\ge 2ba .
+\]
+Integration by parts using $\eta(0)=0$, $a'\le0$ gives
+\[
+ \int_0^L W a\langle\eta,\eta'-ba\eta\rangle\dd t
+ =\frac12[Wa|\eta|^2]_0^L+
+   \frac12\int_0^L W\{(h+2a-2ba)a-a'\}|\eta|^2\dd t
+ \ge0 .
+\]
+The equality can first be used before the endpoint and then passed to the limit. Since $b-p>0$, we obtain
+\begin{equation}\label{normal}
+\begin{aligned}
+ &\int_0^L W\bigl(|\eta'-pa\eta|^2+(p-\ell)a^2|\eta|^2\bigr)\dd t\\
+ &\qquad\ge
+ \int_0^L W\left(|\eta'-ba\eta|^2+
+ \frac{(\ell-p-1)^2}{4}a^2|\eta|^2\right)\dd t .
+\end{aligned}
+\end{equation}
+In particular the square of a first derivative remains even when $\ell=p+1$.
+
+\begin{proof}[Proof of Proposition~\ref{comparison}]
+For $\zeta=\omega$ take $d=p$. For $\zeta=\eta$ take $d=p$ if $p\ge\ell$ and $d=b$ otherwise. Put
+\[
+ U=e^{-d A}\zeta,\qquad G=e^{2d A}W,\qquad
+ B=\max\{0,2p-n-1\}.
+\]
+For $0\le s\le t<L$, we have $G(t)\le e^{BR}G(s)$, since
+\[
+ (\log G)'=2(d-1)a-h\le (2d-2-m)a\le B .
+\]
+Using $U(t)=U(0)+\int_0^t U'(s)\dd s$ and changing the order of integration gives
+\[
+ \int_0^L W|\zeta|^2\dd t
+ \le e^{BR}\left(2R|\zeta(0)|^2+
+ R^2\int_0^L W|\zeta'-da\zeta|^2\dd t\right).
+\]
+Sum over the two components, integrate over $\partial M$, and apply \eqref{squares} and \eqref{normal}. Since $e^{-2R}\le f\le1$, the resulting estimate is \eqref{spectral} with \eqref{constant}.
+\end{proof}
+
+\section{The two growth rates}
+
+Write $q=\ell-1$, so $m=p+q$. Define
+\begin{equation}\label{growth}
+ F(t)=e^{2t}\left(1+\int_0^t e^{(\mu-2)s}\dd s\right).
+\end{equation}
+It is increasing, $F'\ge2F$, and $F(t)\asymp_{n,p}\Phi_{n,p}(t)^{-1}$ for $t\ge0$. The integral in \eqref{growth} is $t$ at $n=2p+1$.
+
+\begin{lemma}\label{exist}
+There is a number $\eps_0=\eps_0(n,p)>0$ such that if $0<\eps F(R)\le\eps_0$, the equations in \eqref{model} with $c(0)=a(0)=1-\eps$ have a solution on $[0,R]$ satisfying all the inequalities there.
+\end{lemma}
+
+\begin{proof}
+As long as $c$ is positive, $1-c\le\eps e^{2t}$, by the first equation. Take $\eps_0<1/4$, so $c\ge3/4$ up to $R$. Set $v=c-a$. Subtraction gives
+\begin{equation}\label{deficit}
+ v'=q(1-c^2)+\mu c v+(p-1)v^2,\qquad v(0)=0 .
+\end{equation}
+In particular $v\ge0$. For $q=0$ it is identically zero. For $q>0$ we prove $v(t)\le K\eps F(t)$ with $K=8(q+1)$. On any initial interval on which this bound holds,
+\[
+ \int_0^t\bigl(|\mu|(1-c)+(p-1)v\bigr)\dd s
+ \le\frac{|\mu|+(p-1)K}{2}\eps F(R)\le\log2
+\]
+after decreasing $\eps_0$. Variation of constants in \eqref{deficit}, with coefficient $\mu c+(p-1)v$ on $v$, gives
+\[
+ v(t)\le4q\eps\int_0^t e^{\mu(t-s)}e^{2s}\dd s
+      \le4q\eps F(t).
+\]
+This strict improvement and boundedness yield existence and the asserted estimate up to $R$. Taking $K\eps_0<1/4$ ensures $a>0$. Finally $a'(0)=\ell((1-\eps)^2-1)<0$, and at a first zero of $a'$ we would have $a''=m c'a<0$, which is impossible.
+\end{proof}
+
+\begin{proof}[Spectral estimate in Theorem~\ref{gap}]
+Take $\eps=\eps_0/F(R)$. Choose $c_{n,p}>0$ so small that $c_{n,p}\Phi_{n,p}(R)\le\eps/2$ for every $R$. The mean of all principal curvatures is at least the mean of the smallest $p$. Thus $h(0)\ge m(1-\eps)$ and $\gamma\ge p\eps/2$. Proposition~\ref{comparison} gives the desired uniform estimate.
+\end{proof}
+
+For $p=n-1$ and $\sigma_p(M)>\tanh R$, choose $\tau>R$ so close to $R$ that $\tanh\tau<\sigma_p(M)$. Then $a(t)=c(t)=\tanh(\tau-t)$ satisfies \eqref{model} exactly. This proves the stronger spectral assertion for that degree.
+
+\section{Flat bundles and the fundamental group}
+
+We supply the passage from \eqref{spectral} to cohomology and property~\textup{(T)}. It is important here that the estimate is independent of the dimension of the coefficient space.
+
+\begin{lemma}\label{weak}
+Let $E$ be a flat Hilbert bundle with isometric holonomy. Write $d_j$ for the maximal closed extension of the flat exterior derivative on $L^2$ forms of degree $j$, defined by distributional differentiation on the interior. Inequality \eqref{spectral} extends to
+$\Dom d_p\cap\Dom d_{p-1}^*$ with $\delta=d_{p-1}^*$. Every $\alpha\in\ker d_p$ can be written as $d_{p-1}v$ with
+\[
+ \|v\|_2\le \lambda^{-1/2}\|\alpha\|_2 .
+\]
+\end{lemma}
+
+\begin{proof}
+We detail the density point. Multiplication by a smooth cutoff preserves the two domains by the product rules. Use a partition of unity, local parallel frames for the bundle and boundary normal coordinates $(x,t)$, $t\ge0$. The metric is $\dext t^2+g_t$ there. Reflect $g_t$ evenly and extend a localized form by pullback under $(x,t)\mapsto(x,-t)$ on the other side. Thus the tangential coefficients are even and the coefficients of $\dext t\wedge\eta$ are odd.
+
+On the double chart the distributional exterior derivative and codifferential are the corresponding reflected $L^2$ fields. For $\delta$, fold a test form onto the positive side and use the definition of $\Dom d_{p-1}^*$, which permits tests up to the boundary. For $\dext$, the folded test $\beta$ has zero normal contraction at $t=0$. To use the distributional identity on the open half-chart multiply that test by a cutoff rising from zero to one on $\epsilon<t<2\epsilon$. The derivative term in its codifferential is bounded by $C\epsilon^{-1}|\iota_{\partial_t}\beta|=O(1)$ there, so its integral against the localized form tends to zero.
+
+Convolve in the double chart with smooth compactly supported mollifiers even in $t$. The resulting smooth forms restrict to forms with zero normal contraction, and convergence holds in both graph norms. Indeed $\dext$ has constant coefficients in coordinates. The reflected codifferential has Lipschitz leading coefficients and bounded zeroth order coefficients. For a leading term $B\partial_j$, the commutator with convolution is uniformly bounded on $L^2$ by
+\[
+ \|\nabla B\|_\infty\left(1+\int |x|\,|\partial_j\varphi_\epsilon(x)|\dd x\right),
+\]
+by integration by parts, where $\varphi_\epsilon$ is the mollifier. The commutator tends to zero on smooth inputs and hence on $L^2$. This proof works for Hilbert-valued coefficients by the same norm estimates. In interior charts use ordinary mollification. Summing in the original charts gives the claimed extension.
+
+Let $P$ be the orthogonal projection onto $\ker d_p$. Since $\operatorname{ran}d_{p-1}\subset\ker d_p$, we have $P\beta\in\Dom d_{p-1}^*$ and $d_{p-1}^*P\beta=d_{p-1}^*\beta$ for $\beta\in\Dom d_{p-1}^*$. By \eqref{spectral},
+\[
+ |\langle\alpha,\beta\rangle|=|\langle\alpha,P\beta\rangle|
+ \le\lambda^{-1/2}\|\alpha\|_2\,\|d_{p-1}^*\beta\|_2 .
+\]
+The Riesz representation theorem on the closure of the range of $d_{p-1}^*$ gives the asserted primitive, since $d_{p-1}$ is closed.
+\end{proof}
+
+For ordinary cohomology it suffices to apply the Hodge theorem with absolute boundary conditions to \eqref{spectral}. This proves the cohomology assertion of Theorem~\ref{gap}.
+
+\begin{proof}[The fixed point assertion and Theorem~\ref{one}]
+Let $\Gamma=\pi_1(M)$ act on a real Hilbert space by affine isometries. Form the associated flat affine bundle and let $E$ be its linear bundle. A smooth section $s$ exists by taking affine combinations of local sections with a partition of unity. Its flat derivative is a closed $E$-valued one-form. Lemma~\ref{weak} provides a section $v$ of $E$ with the same weak derivative. In parallel coordinates $s-v$ has zero weak derivative and hence is constant almost everywhere on each connected chart. The constants agree under the affine changes of coordinates. They give a parallel section, hence a fixed point for the action.
+
+For completeness, if $\Gamma$ lacked property~\textup{(T)}, for a finite generating set we could choose orthogonal representations $\pi_j$ without invariant unit vectors and unit vectors $u_j$ moved by at most $2^{-j}$ by each generator. Complex representations may be viewed as real ones. On the Hilbert direct sum the maps
+\[
+ (x_j)_j\longmapsto
+ (\pi_j(g)x_j+\pi_j(g)u_j-u_j)_j,\qquad g\in\Gamma ,
+\]
+define an affine isometric action, since the translation vectors are square summable by the word length bound. A fixed point would satisfy $x_j=-u_j$ for all $j$, contradicting square summability. This proves the remaining assertion of Theorem~\ref{gap}. Taking $p=1$ and $R=\Rad M$ proves the vanishing and group statements of Theorem~\ref{one}. The tubes in Section~1 give sharpness. The assertions on linear representations and three-manifolds follow from Theorem~\ref{linear} and Corollary~\ref{three} below.
+\end{proof}
+
+\section{Metrics realizing the three orders}
+
+We now prove the upper bound for $1-s_{n,p}(R)$. In degree $p=n-1$ take
+\[
+ [-R,R]\times\T^p,\qquad
+ g=\dext r^2+\cosh^2r\,g_{\T^p},
+\]
+where $g_{\T^p}$ is flat. The sectional curvatures in the coordinate planes are $-1$ and $-\tanh^2r$, and the curvature operator is diagonal in these planes. The Weitzenb\"ock operator in degree $n-1$ is identified with the Ricci endomorphism by the Hodge star. The inradius is $R$ and both boundary components have all principal curvatures equal to $\tanh R$. The torus is a deformation retract. Together with the comparison following Lemma~\ref{exist} this proves the exact assertion of Theorem~\ref{sharp}.
+
+Assume henceforth that $q=n-p-1\ge1$. Consider
+\begin{equation}\label{warp}
+ g=\dext r^2+N(r)^2 g_{\T^p}+P(r)^2g_{\mathbb S^q}
+ \qquad(0<r\le L),
+\end{equation}
+where the sphere is unit round. At $r=0$ we shall have $N$ positive and constant near zero and $P$ smooth odd with $P'(0)=1$. This gives a smooth metric on $\T^p\times D^{q+1}$. Every point at coordinate $r$ has boundary distance $L-r$, since radial curves realize the lower bound from $|\dext r|\le1$.
+
+\subsection{Two curvature conditions}
+
+Let $a=N'/N$, $b=P'/P$ and $Z=1-ab$, using $r$-derivatives in this subsection. Our sufficient conditions are
+\begin{equation}\label{warpconditions}
+ 0\le a\le1,\quad b>0,\quad Z\ge0,\qquad
+ a'+a^2\le1+qZ,\qquad b'+b^2\le1-pZ .
+\end{equation}
+
+\begin{lemma}\label{curvature}
+If \eqref{warpconditions} holds, the metric \eqref{warp} satisfies \eqref{geometry}.
+\end{lemma}
+
+\begin{proof}
+In an adapted orthonormal frame denote the radial index by $0$ and use $T,S$ for torus and sphere indices. The curvature operator is diagonal on the coordinate two-planes. Indeed, the slices have product metrics with parallel shape operator having entries $a,b$. The Gauss and Codazzi equations give the tangential curvatures and zero mixed three-index terms, and radial differentiation gives
+\[
+ \begin{array}{c|ccccc}
+ ij&0T&0S&TT&TS&SS\\ \hline
+ K_{ij}&-a'-a^2&-b'-b^2&-a^2&-ab&P^{-2}-b^2 .
+ \end{array}
+\]
+Repeated letters denote distinct indices. Since $P'>0$ and $P''\le P$,
+$(P'^2-P^2)'\le0$ and $P'^2-P^2\le1$ by the value at the center. Thus
+\begin{equation}\label{table}
+ \begin{array}{c|ccccc}
+ ij&0T&0S&TT&TS&SS\\ \hline
+ \text{lower bound for }K_{ij}+1 & -qZ&pZ&0&Z&0 .
+ \end{array}
+\end{equation}
+In the radial Ricci sum the two contributions cancel. For each torus index the $q$ sphere indices compensate for the radial term, and for each sphere index every entry is nonnegative.
+
+For diagonal curvature operator the coordinate $p$-forms indexed by $I$ are eigenvectors of $\Rp$, with eigenvalue
+\[
+ \sum_{i\in I,\ j\notin I}K_{ij}.
+\]
+This follows by inserting the curvature in the Weitzenb\"ock formula. Equivalently the negative square of the infinitesimal $ij$-rotation acts by one on a coordinate form containing exactly one of $i,j$, and by zero otherwise.
+
+If $0\notin I$ and $I$ contains $k$ torus indices, the sum of the lower bounds in \eqref{table} across the partition is
+\[
+ [-qk+p(p-k)+k(q-p+k)+(p-k)^2]Z=2(p-k)^2Z .
+\]
+If $0\in I$ and $k$ torus indices are outside $I$, then $q-k+1$ sphere indices are outside. The corresponding sum is
+\[
+ [-qk+p(q-k+1)+(p-k)(q-k+1)+k(k-1)]Z
+ =2(p-k)(q-k+1)Z .
+\]
+Both sums are nonnegative, proving the required bound by continuity also at the center.
+\end{proof}
+
+\subsection{The length before closing the metric}
+
+Equality in both differential inequalities in \eqref{warpconditions} makes the radial Ricci curvature $-m$ and the Weitzenb\"ock eigenvalue of the torus volume direction $-p\ell$. We impose those equalities starting at an umbilic outer boundary and moving inward. Use the coordinate $t=L-r$ and a dot for its derivative. Given $0<\epsilon<1/4$, solve
+\begin{equation}\label{system}
+ \dot a=a^2-1-qZ,\qquad
+ \dot b=b^2-1+pZ,\qquad Z=1-ab,\qquad
+ a(0)=b(0)=1-\epsilon .
+\end{equation}
+Call the first time at which $a=0$ the time $T_0$.
+
+\begin{lemma}\label{length}
+The solution reaches $T_0$ with $b$ finite and positive. Up to that time $a$ decreases, $b$ is nondecreasing and $Z>0$. As $\epsilon\downarrow0$,
+\[
+ T_0=
+ \begin{cases}
+ \mu^{-1}\log(1/\epsilon)+O(1), &\mu>2,\\
+ \tfrac12\log(1/\epsilon)-\tfrac12\log\log(1/\epsilon)+O(1),&\mu=2,\\
+ \tfrac12\log(1/\epsilon)+O(1),&\mu<2 .
+ \end{cases}
+\]
+The constants depend only on $n,p$.
+\end{lemma}
+
+\begin{proof}
+Differentiating the product in \eqref{system} gives
+\begin{equation}\label{product}
+ \dot Z=((1-p)a+(1+q)b)Z,\qquad
+ \dot b=b(b-a)+(p-1)Z.
+\end{equation}
+Hence $Z>0$, $a$ decreases and $b\ge b(0)$ until $a$ vanishes. With $w=1-a$ we have $\dot w=(1+a)w+qZ\ge w$, so the interval on which $a>0$ has finite length. If $b$ diverged at its upper endpoint, then $\dot b\le b^2+p$ would imply $\int b\dd t=\infty$, by integrating $b\dot b/(b^2+p)$. The first equation in \eqref{product} would force $Z$ to diverge, although $Z\le1$. Thus $b$ stays finite and the smooth system reaches $a=0$.
+
+Let $T$ be the first time $w=1/2$. Then $0<T_0-T\le\log2$. On $[0,T]$ we have $\int_0^T w\dd t\le1/2$ and
+\[
+ 1-\epsilon\le b\le1/a,\qquad |b-1|\le2w .
+\]
+The coefficient of $Z$ in \eqref{product} differs from $\mu=2+q-p$ by at most $Cw$. Thus
+\[
+ Z(t)\asymp_{n,p}\epsilon e^{\mu t},\qquad
+ w(t)\asymp_{n,p}
+ \epsilon e^{2t}\left(1+\int_0^t e^{(\mu-2)s}\dd s\right).
+\]
+For the second comparison we used $\dot w=(2-w)w+qZ$, the integral bound for $w$, and $q\ge1$. In particular $\epsilon F(T)\asymp_{n,p}1$. In the middle case this says $2T+\log(1+T)=\log(1/\epsilon)+O(1)$, which gives the stated expansion. The other two cases follow at once.
+\end{proof}
+
+\subsection{A smooth core}
+
+At $T_0$ the derivative $\dot a=-(1+q)$ is strictly negative. We smooth the transition to $a=0$ while preserving the curvature inequalities. Let $\chi$ be a smooth function equal to one on $(-\infty,0]$, zero on $[1,\infty)$ and taking values in $[0,1]$. For a small $d>0$ and a starting time $s$ near $T_0$, replace the first equation of \eqref{system} by
+\begin{equation}\label{smooth}
+ \dot a=\chi((t-s)/d)(a^2-1-qZ)
+\end{equation}
+and keep the equation for $b$.
+
+For each fixed $\epsilon$ we can choose $s$ so that $a(s+d)=0$. Indeed, the unmodified solution extends to a closed neighborhood of $T_0$ with $b>0$, $Z>0$ and $a^2-1-qZ<0$. For $s$ in a smaller neighborhood the change of $(a,b)$ over $[s,s+d]$ is uniformly $O(d)$, by boundedness of the right sides on a compact neighborhood of these data. Hence the continuous function $s\mapsto a(s+d)$ has opposite signs at the two ends of the smaller neighborhood for small $d$. For a zero of this function the modified $a$ decreases weakly to zero, so $a\ge0$ throughout. All sign conditions hold and \eqref{smooth} gives the first differential inequality in \eqref{warpconditions}. We can take $|s+d-T_0|<1$.
+
+Continue with $a=0$ and $\dot b=b^2+p-1$ until $b$ diverges, at time $L$. As $b\ge1-\epsilon$ at the start of this last interval, its length is at most $(1-\epsilon)^{-1}$. In $r=L-t$ coordinates take $N$ constant positive there and choose
+\[
+ P(r)=
+ \begin{cases}
+ r,&p=1,\\
+ \sin(\sqrt{p-1}\,r)/\sqrt{p-1},&p>1 .
+ \end{cases}
+\]
+The logarithmic derivative is precisely $b$, by the formula for the remaining time $\int_b^\infty (z^2+p-1)^{-1}\dd z$. Extend $N,P$ outwards by their prescribed logarithmic derivatives. The construction gives smooth positive functions for $r>0$ and the required smooth center. In particular \eqref{warpconditions} holds throughout, and $L=T_0+O(1)$ with a bound independent of $\epsilon$.
+
+\begin{proof}[Conclusion of Theorem~\ref{sharp}]
+All boundary principal curvatures are $1-\epsilon$. The metric satisfies \eqref{geometry} by Lemma~\ref{curvature}, and $H^p(M;\R)\ne0$ by retraction onto $\T^p$. The proof of Lemma~\ref{length} gives $\epsilon F(L)\le C_{n,p}$, since $L-T$ is bounded and $F(t+3+\log2)/F(t)$ is bounded on $[0,\infty)$. For each sufficiently large $R$ choose $\epsilon=2C_{n,p}/F(R)$. Then $F(L)<F(R)$, so $L<R$ and
+\[
+ 1-s_{n,p}(R)\le\epsilon\le C'_{n,p}\Phi_{n,p}(R).
+\]
+The reverse inequality follows from Theorem~\ref{gap}.
+\end{proof}
+
+\section{Harmonic maps and finite linear images}\label{actions}
+
+The degree-one argument also applies to harmonic maps, with a difficulty at the boundary. To use existence and regularity results for maps to Euclidean buildings we pass to a smooth metric on the double. The normal component of a differential on the double need not vanish at the interface. We show that the additional normal Ricci curvature created in smoothing pays for its entire boundary contribution.
+
+\begin{theorem}\label{linear}
+Under the assumptions of Theorem~\ref{gap} in degree one, every homomorphism $\pi_1(M)\to\mathrm{GL}_d(K)$ has finite image for every positive integer $d$ and every field $K$.
+\end{theorem}
+
+In particular, if $\pi_1(M)$ is linear, it is finite. We first prove the geometric estimate for the double.
+
+\subsection{The cost of a free normal component}
+
+Use the functions $a,c$ from the proof of Theorem~\ref{gap} for $p=1$ and put $a_0=a(0)=c(0)<\sigma_1(M)$. Take the two copies of $M$ in the double with their collars $0\le \rho<\epsilon$ removed. For small $\epsilon>0$ their new boundaries have mean curvature greater than $ma_0$, by smoothness and the strict margin. On each remaining piece use $t=\rho-\epsilon$, with weight $f=e^{-2A(t)}$ as before. The normal coordinates up to the original cut times still apply. Indeed, the $1$-Lipschitz property of $\rho$ and the minimizing normals show that the new distance to the interface is $\rho-\epsilon$.
+
+Consider a bundle-valued one-form $\alpha$ with symmetric, trace-free covariant derivative. Write $\alpha=\omega+z\,\dext t$, where $\omega$ is tangential. No boundary data are imposed. In this subsection we use the integral
+\[
+ \mathcal J_U(\alpha)=
+ \int_U \left[f\bigl(|\nabla\alpha|^2+\Ric(\alpha,\alpha)\bigr)
+       +\tfrac12\langle\nabla f,\nabla|\alpha|^2\rangle\right],
+\]
+where $\Ric$ acts on the source index. For each remaining piece $U$ we have
+\begin{equation}\label{cost}
+\begin{aligned}
+ \mathcal J_U(\alpha)
+ &+a_0\int_{\partial U}(|\omega|^2+m|z|^2)\\
+ &\ge \int_U f\left(2|\omega'-a\omega|^2+|z'-daz|^2\right)
+\end{aligned}
+\end{equation}
+with $d=1$ for $m=1$ and $d=2$ for $m\ge2$.
+
+To see this, the calculation leading to \eqref{squares} uses only \eqref{density} and \eqref{direction} once the curvature and gradient terms are written as $\mathcal J_U$. In the present case $D=E=0$ by symmetry and vanishing trace. Adding $a_0\int_{\partial U}|\alpha|^2$ gives the tangential term of \eqref{cost} and a normal contribution bounded below by the integral with weight $f$ of
+\[
+ |z'-az|^2-(m-1)a^2|z|^2 .
+\]
+For $m=1$ this suffices. For $m\ge2$ subtract $|z'-2az|^2$. The difference is
+$a(|z|^2)'-(m+2)a^2|z|^2$. Along each ray its integral with weight $W=fJ$ is at least $-a_0|z(0)|^2$, since $-W'/W\ge(m+2)a$ and $a'\le0$. Thus the total normal boundary coefficient needed is at most $2a_0\le ma_0$.
+
+\subsection{Smoothing the double}
+
+In signed collar coordinates write the doubled metric as $\dext r^2+g_{|r|}$, where $g_t$ is the metric on the original level of inward distance $t$. Smooth $|r|$ by convolution with an even nonnegative smooth mollifier supported in $(-\epsilon,\epsilon)$, writing $\tau$ for the result. Then
+\[
+ \tau=|r|\quad (|r|\ge\epsilon),\qquad
+ |\tau'|\le1,\qquad \tau''\ge0,\qquad
+ \int_{-\epsilon}^{\epsilon}\tau''\dd r=2 .
+\]
+Use $\dext r^2+g_{\tau(r)}$ in the collar. Denote the resulting smooth closed manifold by $X_\epsilon$, the strip $|r|\le\epsilon$ by $V$, and extend $f$ by one on $V$.
+
+For $\alpha=\omega+z\,\dext r$ put $|\alpha|_m^2=|\omega|^2+m|z|^2$. Fix
+$a_0<k'<k<\sigma_1(M)$. Uniformly for small $\epsilon$,
+\begin{equation}\label{stripric}
+ \Ric_{X_\epsilon}(\alpha,\alpha)
+ \ge k\tau''|\alpha|_m^2-C|\alpha|^2\qquad\text{on }V.
+\end{equation}
+Indeed, if $B_t=-g_t^{-1}\partial_t g_t/2$, the shape operator in the $\partial_r$ direction is $-\tau' B_{\tau}$. The radial curvature operator is the negative derivative of this shape operator minus its square. Its only term involving $\tau''$ is $\tau''B_{\tau}$. Tangential and mixed terms are bounded by the Gauss and Codazzi equations. Since $B_0$ has smallest eigenvalue greater than $k$, this proves \eqref{stripric} by tracing in the radial and tangential directions.
+
+We claim that, for sufficiently small $\epsilon$,
+\begin{equation}\label{strip}
+ \mathcal J_V(\alpha)
+ \ge k'\int_{\partial V}|\alpha|_m^2
+    +\tfrac12\int_V|\nabla_{\partial_r}\alpha|^2 .
+\end{equation}
+Along each transverse segment the radial and tangential splitting is parallel. For every $\theta>0$ and either endpoint,
+\[
+ |\alpha(\pm\epsilon)|_m^2
+ \le (1+\theta)|\alpha(r)|_m^2
+   +2m(1+\theta^{-1})\epsilon
+       \int_{-\epsilon}^{\epsilon}|\nabla_{\partial_r}\alpha|^2\dd r .
+\]
+Average in $r$ with $\tau''\dd r/2$ and add the endpoint bounds. Since volume densities relative to the original boundary are $1+O(\epsilon)$ uniformly,
+\[
+ \int_{\partial V}|\alpha|_m^2
+ \le (1+\theta)(1+O(\epsilon))\int_V \tau''|\alpha|_m^2
+    +C_\theta\epsilon\int_V|\nabla_{\partial_r}\alpha|^2 .
+\]
+The same segment estimate from one endpoint to each interior point gives
+$\int_V|\alpha|^2\le C\epsilon\int_{\partial V}|\alpha|_m^2+
+ C\epsilon^2\int_V|\nabla_{\partial_r}\alpha|^2$.
+Choose $\theta$ with $(1+\theta)k'<k$, then decrease $\epsilon$ in \eqref{stripric} to obtain \eqref{strip}.
+
+Combining \eqref{cost} on both sides and \eqref{strip} proves
+\begin{equation}\label{strict}
+ \mathcal J_{X_\epsilon}(\alpha)>0
+ \quad\text{unless }\alpha=0\text{ almost everywhere}.
+\end{equation}
+Indeed, equality forces zero interface values and zero transverse derivative in the strip. The vanishing squares on the other pieces then force zero along every regular normal by the first-order equations. The proof also works if the data are smooth only off a closed set of Hausdorff dimension at most $n-2$, with bounded $|\alpha|$ and square-integrable $|\nabla\alpha|$ there. Almost every segment used above misses this set, by projecting in countably many regular normal charts to the $(n-1)$-dimensional initial slices. Endpoints at cut times can be handled by taking limits from within the intervals in the inequalities with nonnegative endpoint terms.
+
+\subsection{Equivariant harmonic maps}
+
+Let $Y$ be a finite-dimensional Hadamard manifold or a locally finite Euclidean building. We claim that every Lipschitz equivariant harmonic map $u:\widetilde X_\epsilon\to Y$ is constant. Here equivariance is for an isometric action of $\pi_1(X_\epsilon)$. All scalar integrands descend to $X_\epsilon$.
+
+For a smooth target the map is smooth by local elliptic regularity. Set $\alpha=\dext u$ with its pullback connection. Its covariant derivative is symmetric and trace-free. The Bochner formula and nonpositive target curvature give
+\begin{equation}\label{mapbochner}
+ \tfrac12\Delta|\alpha|^2\ge|\nabla\alpha|^2+\Ric(\alpha,\alpha),
+ \qquad \Delta=\Div\nabla .
+\end{equation}
+Integration against $f$ yields $\mathcal J_{X_\epsilon}(\alpha)\le0$, proving the claim by \eqref{strict}.
+
+For buildings we use the regularity theory of Gromov and Schoen \cite{GS} in the formulation of Breiner, Dees and Mese \cite[Theorem~1.1, p.~2, and Corollary~7.3, p.~40]{BDM}. Off a closed set of Hausdorff dimension at most $n-2$ the map is locally harmonic in a Euclidean apartment. In overlaps the apartment changes on the common image are restrictions of Euclidean isometries, so the derivative norms and contractions agree. In a lifted chart and on each relatively compact subchart there are Lipschitz cutoffs $0\le\psi_j\le1$, zero near the singular set there, tending to one almost everywhere, such that
+\[
+ \int |\nabla\dext u|\,|\nabla\psi_j|\longrightarrow0 .
+\]
+Apply \eqref{mapbochner} on the regular set with test $\psi_j\zeta^2$ for a smooth cutoff $\zeta$ supported in the subchart. The term with $\nabla\psi_j$ tends to zero since $|\dext u|$ is bounded. The other derivative term is bounded by
+\[
+ \tfrac12\int\psi_j\zeta^2|\nabla\dext u|^2+
+ C\int|\dext u|^2|\nabla\zeta|^2.
+\]
+Fatou's lemma gives local square integrability of $\nabla\dext u$ on the regular set up to the singular set. We can now use the tests $\psi_j f\varphi$ for nonnegative members $\varphi$ of a partition of unity, pass to the limit and sum. This gives $\mathcal J_{X_\epsilon}(\dext u)\le0$ as before. Hence the differential vanishes almost everywhere. A Lipschitz map with this property is constant, as is seen by composing with distance functions and using connectedness.
+
+Call an action on a complete $\mathrm{CAT}(0)$ space proper in the sense of Korevaar and Schoen if the maximum displacement of a finite generating set has bounded sublevel sets. By \cite[Theorem~2.1.3, p.~361]{KS} such an action of the fundamental group of a compact Riemannian manifold admits an equivariant Lipschitz harmonic map. The folding map $X_\epsilon\to M$ is a retraction and hence induces a surjection of fundamental groups. Boundedness of displacement sublevel sets is preserved by precomposition with this surjection, by the word length estimate. We conclude that every such proper action of $\pi_1(M)$ on either type of target above has a fixed point.
+
+\subsection{Representations over arbitrary fields}
+
+\begin{proof}[Proof of Theorem~\ref{linear}]
+Write $\Gamma=\pi_1(M)$. Each finite-index subgroup has finite abelianization. Indeed, the corresponding finite cover satisfies the same bounds, including the inradius bound by lifting minimizing normals. Its first real cohomology vanishes, and its fundamental group is finitely generated.
+
+First let $\rho:\Gamma\to\mathrm{GL}_d(F)$ be absolutely irreducible over $F=\mathbb C$ or a non-Archimedean local field. The determinant has finite image, hence absolute value one. The assertion we need in this step is boundedness of $\rho(\Gamma)$. For $d=1$ it is immediate. For $d\ge2$ use as target the space of homothety classes of Hermitian norms in the complex case and of ultrametric norms in the local field case. The former is the symmetric space of $\mathrm{PGL}_d(\mathbb C)$, the latter the locally finite Euclidean building of $\mathrm{PGL}_d(F)$, in the norm model of \cite[Theorem~1.25, p.~16]{RTW}.
+
+For clarity, in both cases two norms admit a common orthogonal basis. The distance between their classes is, up to a fixed factor, the Euclidean norm of the logarithms of the ratios of the basis lengths after subtracting their mean. Hence for a point represented by a norm $N$, bounded displacement by a matrix $g$ is equivalent to a bound on
+$\|g\|_N\|g^{-1}\|_N$. This follows by taking the ratio of the largest to the smallest length ratio. When $|\det g|=1$, each factor is at least one by the determinant bound in an orthogonal basis.
+
+We verify properness in the stated sense. On a displacement sublevel set for a finite generating set, each fixed group element has uniformly bounded operator norm. By Burnside's matrix algebra theorem, absolute irreducibility gives $d^2$ group matrices spanning $M_d(F)$, by first extending scalars to an algebraic closure. Each matrix unit therefore has bounded operator norm throughout the sublevel set. Normalize $N$ by $\max_i N(e_i)=1$ in the standard basis. Sending each coordinate separately to a basis vector of norm one gives
+\[
+ C^{-1}\max_i|x_i|\le N(x)\le d\max_i|x_i|
+\]
+with $C$ independent of $N$. The distance formula proves boundedness of the sublevel set. The action thus fixes a norm class. Since the determinants have absolute value one, it fixes a representative norm and the image is bounded. In particular the trace of every group matrix has absolute value at most $d$ over $\mathbb C$ and at most one in the ultrametric case, by taking an orthogonal basis for that norm.
+
+Now extend an arbitrary representation over $K$ to an algebraic closure and take a composition series. For each irreducible factor choose coordinates and let $F_0$ be the field generated by the matrix entries of a finite set of generators over the prime field. This is a finitely generated field, and the factor is absolutely irreducible over $F_0$. The spanning matrices above show that absolute irreducibility persists under any embedding into a field. We show that the traces of all elements of the factor form a finite set.
+
+In characteristic zero a transcendental trace could be included in a transcendence basis and embedded in $\mathbb C$ with absolute value larger than the dimension of the factor. The embedding extends to $F_0$ by algebraic closure, contradicting the trace bound. Thus all traces belong to the relative algebraic closure of $\mathbb Q$ in $F_0$, a number field. Indeed, adjoining a transcendence basis to any finite constant extension preserves its degree, which is then bounded by the degree of $F_0$ over the rational function field. Every complex conjugate of each trace satisfies the same bound. Also the traces are algebraic integers. Otherwise some embedding of the constant field into a finite extension of a $p$-adic field gives a trace of absolute value greater than one. Such an embedding extends to $F_0$ in a further finite extension, by choosing algebraically independent elements in the uncountable local field and then adjoining finitely many algebraic elements. This contradicts the ultrametric bound. There are only finitely many algebraic integers of bounded degree with all conjugates bounded, by their monic minimal polynomials.
+
+In characteristic $s>0$, a transcendental trace could similarly be sent to $T^{-1}$ in $\mathbb F_s((T))$, extending the embedding to a finite extension of that local field. This contradicts the ultrametric bound. The algebraic constants of $F_0$ form a finite field by the same degree argument, giving finiteness of the trace set also here.
+
+Pairing a group matrix with the spanning group matrices via $(A,B)\mapsto\tr(AB)$ now gives only finitely many possible tuples, since the products are again group matrices. This pairing is nondegenerate in every characteristic. Each factor therefore has finite image. The common kernel of all the factor actions has finite index, and its image under the original representation is conjugate into the upper unitriangular group. This image is finitely generated nilpotent with finite abelianization and is therefore finite. Indeed the successive lower central quotients are generated by iterated commutators, multilinear in the abelianization modulo the next term, so they are finite as well. This proves the theorem.
+\end{proof}
+
+\section{Simple connectivity and the three-ball theorem}\label{all}
+
+\begin{theorem}\label{simply}
+Suppose the hypotheses of Theorem~\ref{gap} hold for each $1\le p<n$. Then $M$ is simply connected and has the rational homology of a point. Its boundary is connected. In dimension four $M$ is contractible.
+\end{theorem}
+
+The hypotheses ask for $\Ric\ge-mg$, $\Rad M\le R$ and
+\[
+ \Rp\ge-p(n-p)\,\id,\qquad
+ \sigma_p(M)\ge1-c_{n,p}\Phi_{n,p}(R)
+ \qquad (1\le p<n).
+\]
+For the boundary inequalities it suffices to impose
+$\II\ge(1-c_n\Phi_{n,1}(R))g_{\partial M}$ with $c_n=\min_p c_{n,p}$.
+Indeed $\sigma_p(M)\ge\sigma_1(M)$ and $\Phi_{n,p}(R)\ge\Phi_{n,1}(R)$ for $R\ge0$, using $1+R\le e^R$ in the middle case.
+
+\begin{corollary}\label{three}
+For some $c>0$, every compact connected smooth Riemannian three-manifold with nonempty smooth boundary satisfying
+\[
+ \Ric\ge-2g,\qquad \Rad M\le R,\qquad
+ \II\ge\left(1-c\,\frac{e^{-2R}}{1+R}\right)g_{\partial M}
+\]
+is diffeomorphic to a closed three-ball. The order of the relaxation is sharp.
+\end{corollary}
+
+In particular $\II\ge g_{\partial M}$ suffices without prescribing the inradius. We do not assume orientability in either statement.
+
+\subsection{Absolute cohomology with Hilbert coefficients}
+
+For clarity we explain why the primitive in Lemma~\ref{weak} computes ordinary local-system cohomology, with actual images of differentials. For a flat Hilbert bundle take the complex of forms locally in $L^2$ up to the boundary whose distributional exterior derivatives in the interior are also locally in $L^2$ up to the boundary. It is a fine resolution of the sheaf of parallel sections. Fineness follows from the product rule for smooth partitions of unity. Here is the local exactness argument.
+
+Work in parallel coordinates on a bounded rectangular chart or half-chart. In one coordinate $s$ decompose a form into $\omega(s)+\dext s\wedge\eta(s)$. Choose a smooth nonnegative function $\chi$ supported inside the coordinate interval, with integral one. Use the operators
+\[
+ K\alpha(s)=\int\chi(u)\int_u^s\eta(v)\dd v\dd u,\qquad
+ P\alpha(s)=\int\chi(u)\omega(u)\dd u .
+\]
+Both are bounded on $L^2$ on a fixed box by Cauchy--Schwarz. The identity $\dext K+K\dext=1-P$ holds in distributions by one-variable integration and commutation with differentiation in the other coordinates. In particular, the averaged primitive of the weak $s$-derivative of $\omega$ is $\omega-\int\chi\omega$, as one sees by testing first in the remaining variables. This computation uses no extension across the boundary. Iterating over all coordinates reduces a closed form to a constant in degree zero and to zero in higher degrees. Restricting to smaller boxes when necessary proves the assertion for germs.
+
+On compact $M$, global sections form the maximal complex in Lemma~\ref{weak}. The usual fine resolution argument therefore identifies its cohomology with that of the local system. Equivalently one can use the double complex of a good cover, contracting the rows by a partition of unity and computing the columns by the resolution. In top degree the cohomology vanishes for every local system for a separate reason. A finite smooth triangulation with boundary collapses to a complex of dimension at most $n-1$. To see this, join adjacent top-dimensional simplices across their common facets and add an exterior vertex joined across the boundary facets. The graph is connected, as one sees by paths avoiding the codimension-two skeleton. Choose a spanning tree rooted outside and remove simplices in parent-first order, each with its now free parent facet. Thus neither the top-degree assertion nor the local exactness argument requires an orientation.
+
+\subsection{The regular representation and the Euler characteristic}
+
+\begin{proof}[Proof of Theorem~\ref{simply}]
+By Lemma~\ref{weak} the positive-degree cohomology vanishes for every flat Hilbert bundle with isometric holonomy. For trivial coefficients this gives $\chi(M)=1$ and rational acyclicity. Now take $\Gamma=\pi_1(M)$ and the bundle with fiber $\ell^2(\Gamma)$ and left regular holonomy.
+
+We give the trace argument explicitly. For a finite triangulation the cellular cochains with these coefficients are $\ell^2(\Gamma)^{r_j}$, where $r_j$ counts the $j$-simplices. After choosing lifts the differentials are finite matrices of finite linear combinations of left translations and commute with right translations. Their images are closed since in every positive degree the preceding image equals the whole kernel.
+
+For a projection $P$ on $\ell^2(\Gamma)^r$ commuting with right translations put
+\[
+ \tau(P)=\sum_{i=1}^r\langle P\delta_{1,i},\delta_{1,i}\rangle,
+\]
+where $\delta_{g,i}$ denotes the point mass at $g$ in copy $i$. If $U$ is an equivariant partial isometry between two such spaces, then
+\[
+ \tau(U^*U)=\sum_{i,j,g}|\langle U\delta_{1,i},\delta_{g,j}\rangle|^2
+ =\sum_{i,j,g}|\langle U\delta_{g^{-1},i},\delta_{1,j}\rangle|^2
+ =\tau(UU^*).
+\]
+Apply this to the polar part of each differential, equivariant by uniqueness of polar decomposition. The trace of the projection onto the orthogonal complement of its kernel equals that onto its image. Thus the alternating sum of the traces of the identity projections cancels except for the kernel in degree zero. A parallel section is determined by a left-invariant vector in $\ell^2(\Gamma)$. It is zero for infinite $\Gamma$. For finite $\Gamma$, the kernel is spanned by the same constant vector at each vertex, so its projection has trace $1/|\Gamma|$. Consequently
+\[
+ 1=\chi(M)=\sum_j(-1)^jr_j=
+ \begin{cases}
+ 0,&\Gamma\text{ infinite},\\
+ 1/|\Gamma|,&\Gamma\text{ finite}.
+ \end{cases}
+\]
+This proves simple connectivity and hence orientability.
+
+Poincar\'e--Lefschetz duality over $\mathbb Q$ now gives
+$H_1(M,\partial M;\mathbb Q)=H^{n-1}(M;\mathbb Q)=0$, so the homology sequence of the pair gives connectedness of $\partial M$. In dimension four, simple connectivity and boundary connectedness give $H_1(M,\partial M;\mathbb Z)=0$. Thus $H_2(M;\mathbb Z)\cong H^2(M,\partial M;\mathbb Z)$ is torsion-free by the universal coefficient theorem. The same holds for $H_3(M;\mathbb Z)$ by duality in degree one. Rational acyclicity gives integral acyclicity, and the Hurewicz and Whitehead theorems give contractibility.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{three}]
+In dimension three the curvature endomorphism on two-forms is locally conjugate by the Hodge star to the Ricci endomorphism. This pointwise statement is valid independently of orientability. Theorem~\ref{simply} applies. By the sequence of the pair and duality,
+\[
+ H_2(M,\partial M;\mathbb Q)\cong H^1(M;\mathbb Q)=0,
+ \qquad H_1(\partial M;\mathbb Q)=0 .
+\]
+The connected orientable boundary is therefore a two-sphere. Capping with a ball gives a closed simply connected three-manifold by van Kampen's theorem. By Perelman's theorem \cite[Corollary~0.2(a), p.~x]{MT} it is diffeomorphic to $\mathbb S^3$. Removing an interior point of the cap identifies the original boundary with a smooth sphere in $\R^3$ enclosing $M$. Alexander's theorem \cite[Theorem~1.1, p.~1]{H} gives the claim. For sharpness take $p=q=1$ in Section~5. The resulting solid torus has Ricci curvature at least $-2$, and its two boundary principal curvatures are equal with deficit of order $(1+R)^{-1}e^{-2R}$.
+\end{proof}
+
+\section*{Acknowledgment}
+
+I asked Astra, an AI assistant from OpenAI, to choose and solve a substantial open problem and to pursue stronger conclusions where the method allowed. I left the choice of Wang's cohomology question and the proof strategy to Astra. Astra developed the weighted estimates, metric constructions and topological arguments, checked the arguments and the literature, and drafted the manuscript.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2bp}
+\setlength{\parsep}{0pt}
+\raggedright
+\bibitem{BDM}
+C. Breiner, B. K. Dees and C. Mese,
+Harmonic maps into Euclidean buildings and non-Archimedean superrigidity,
+\arxiv{2408.02783v2}, 2026.
+
+\bibitem{GS}
+M. Gromov and R. Schoen,
+Harmonic maps into singular spaces and $p$-adic superrigidity for lattices in groups of rank one,
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{76} (1992), 165--246.
+
+\bibitem{KS}
+N. Korevaar and R. Schoen,
+Global existence theorems for harmonic maps to non-locally compact spaces,
+Comm. Anal. Geom. \textbf{5} (1997), 333--387.
+
+\bibitem{RTW}
+B. R\'emy, A. Thuillier and A. Werner,
+Bruhat--Tits buildings and analytic geometry,
+\arxiv{1110.1362v3}, 2015.
+
+\bibitem{H}
+A. Hatcher,
+\href{https://pi.math.cornell.edu/~hatcher/3M/3M.pdf}{Notes on basic 3-manifold topology}, Chapter~1.
+
+\bibitem{MT}
+J. Morgan and G. Tian,
+\href{https://www.claymath.org/wp-content/uploads/2022/03/Ricci-pdf.pdf}{Ricci flow and the Poincar\'e conjecture},
+Clay Math. Monogr. \textbf{3}, American Mathematical Society, 2007.
+
+\bibitem{L}
+L. L. de Lima,
+A Feynman--Kac formula for differential forms on manifolds with boundary and geometric applications,
+Pacific J. Math. \textbf{292} (2018), 177--201. \arxiv{1512.01153}.
+
+\bibitem{RS}
+S. Raulot and A. Savo,
+A Reilly formula and eigenvalue estimates for differential forms,
+J. Geom. Anal. \textbf{21} (2011), 620--640. \arxiv{1003.0817}.
+
+\bibitem{W}
+X. Wang,
+On compact Riemannian manifolds with convex boundary and Ricci curvature bounded from below,
+J. Geom. Anal. \textbf{31} (2021), 3988--4003. \arxiv{1908.03069}.
+
+\end{thebibliography}
+\end{document}
