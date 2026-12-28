@@ -2,7 +2,7 @@
 
 Zirun Nie · Qiuzhen College, Tsinghua University · Version 1.0, 26 December 2026
 
-[Paper](paper.pdf) · [Source](paper.tex) · [Checksums](SHA256SUMS)
+[Paper](https://ghoulrabbit.github.io/convex-boundary-cohomology/paper.pdf) · [Repository PDF](paper.pdf) · [Source](paper.tex) · [Checksums](SHA256SUMS)
 
 We answer Wang’s question at the sharp boundary threshold one under Ric ≥ −(n−1). The first real cohomology vanishes, all linear images of the fundamental group are finite, and in dimension three the manifold is a ball.
 
